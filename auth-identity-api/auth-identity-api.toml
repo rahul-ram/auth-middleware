@@ -1,0 +1,23 @@
+# Auth Identity API Configuration
+
+[auth-identity-api.env]
+# Kerberos Configuration
+SERVICE_PRINCIPAL = "$SERVICE_PRINCIPAL"  # Environment variable
+KEYTAB_PATH = "$KEYTAB_PATH"              # Environment variable
+KRB5_CONFIG = "$KRB5_CONFIG"              # Environment variable (optional)
+
+# OAuth2 Configuration
+ISSUER_URL = "$ISSUER_URL"                # OAuth2 issuer URL
+AUDIENCE = "$AUDIENCE"                    # Expected audience
+JWKS_URI = "$JWKS_URI"                    # JWKS endpoint (optional, auto-discovered from issuer)
+ALGORITHMS = "RS256"                      # Comma-separated list of allowed algorithms
+VALIDATE_SIGNATURE = "true"               # Whether to validate JWT signatures
+
+# MSAL Configuration
+CLIENT_ID = "$CLIENT_ID"                  # Azure AD application client ID
+CLIENT_SECRET = "$CLIENT_SECRET"          # Client secret (optional for public clients)
+TENANT_ID = "common"                      # Azure AD tenant ID (or 'common' for multi-tenant)
+
+# Middleware Configuration
+EXCLUDED_PATHS = "/health,/docs,/openapi.json,/redoc"  # Paths to exclude from authentication
+
